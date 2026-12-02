@@ -1,3 +1,5 @@
+import { publicAssetPath } from './asset-path'
+
 export type LibraryEntry = {
   slug: string
   href: string
@@ -14,6 +16,6 @@ export const libraryEntries: readonly LibraryEntry[] = [
     kind: 'Sección',
     title: 'Día Nu en el MIDE',
     description: 'Una caja se abre al desplazarte y revela el boleto del Día Nu. La secuencia enlaza animación 3D, tipografía y los datos de la visita.',
-    preview: { src: '/dia-nu/sequences/reveal.webp', width: 896, height: 700 },
+    preview: { src: publicAssetPath('/dia-nu/sequences/reveal.webp'), width: 896, height: 700 },
   },
 ]

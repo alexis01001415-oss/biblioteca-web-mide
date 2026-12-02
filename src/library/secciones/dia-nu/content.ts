@@ -15,7 +15,7 @@ export type DiaNuContent = {
 export const diaNuDemo: DiaNuContent = {
   title: 'Día Nu',
   venueLine: 'en el MIDE',
-  intro: 'Ven al MIDE con entrada gratis.',
+  intro: 'Explora cómo el dinero y la economía forman parte de las decisiones de todos los días.',
   admission: 'Entrada gratis',
   sponsorNote: 'La entrada va por cuenta de Nu.',
   dateISO: '2026-12-13',
@@ -34,13 +34,20 @@ export type DiaNuAssets = {
   mobile: { directory: string; frames: number; width: number; height: number }
 }
 
-export const diaNuAssets: DiaNuAssets = {
-  lockup: '/dia-nu/mide-nu.svg',
-  poster: '/dia-nu/sequences/poster.webp',
-  reveal: '/dia-nu/sequences/reveal.webp',
-  desktop: { directory: '/dia-nu/sequences/desktop', frames: 72, width: 896, height: 700 },
-  mobile: { directory: '/dia-nu/sequences/mobile', frames: 36, width: 640, height: 500 },
+export function createDiaNuAssets(prefix = ''): DiaNuAssets {
+  const media = prefix + '/dia-nu'
+  const sequences = media + '/sequences'
+  return {
+    lockup: media + '/mide-nu.svg',
+    poster: sequences + '/poster.webp',
+    reveal: sequences + '/reveal.webp',
+    desktop: { directory: sequences + '/desktop', frames: 72, width: 896, height: 700 },
+    mobile: { directory: sequences + '/mobile', frames: 36, width: 640, height: 500 },
+  }
 }
+
+export const diaNuAssets = createDiaNuAssets()
+
 
 export function directionsHref(value: string) {
   try {

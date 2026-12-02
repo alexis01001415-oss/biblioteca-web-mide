@@ -71,8 +71,8 @@ export function DiaNuStory({ assets, content, titleId, headingLevel }: Props) {
               </p>
             </div>
             <div className={styles.chapter} data-scene="open" aria-hidden="true">
-              <p className={styles.sceneTitle}>Una invitación<br />para ti.</p>
-              <p>{content.sponsorNote}</p>
+              <p className={styles.sceneTitle}>La curiosidad<br />abre puertas.</p>
+              <p>Nu y el MIDE se unen para acercar la educación financiera a niñas, niños, jóvenes y sus familias.</p>
             </div>
             <div className={styles.chapter} data-scene="reveal" aria-hidden="true">
               {day && month ? (

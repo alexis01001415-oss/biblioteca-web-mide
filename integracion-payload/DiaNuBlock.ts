@@ -8,7 +8,7 @@ export const DiaNuBlock: Block = {
   fields: [
     { name: 'title', type: 'text', label: 'Título', required: true, defaultValue: 'Día Nu', maxLength: 40 },
     { name: 'venueLine', type: 'text', label: 'Segunda línea del título', required: true, defaultValue: 'en el MIDE', maxLength: 40 },
-    { name: 'intro', type: 'textarea', label: 'Introducción', required: true, defaultValue: 'Ven al MIDE con entrada gratis.', maxLength: 120 },
+    { name: 'intro', type: 'textarea', label: 'Introducción', required: true, defaultValue: 'Explora cómo el dinero y la economía forman parte de las decisiones de todos los días.', maxLength: 120 },
     { name: 'admission', type: 'text', label: 'Texto de entrada', required: true, defaultValue: 'Entrada gratis', maxLength: 38 },
     { name: 'sponsorNote', type: 'text', label: 'Mensaje de patrocinio', required: true, defaultValue: 'La entrada va por cuenta de Nu.', maxLength: 100 },
     {

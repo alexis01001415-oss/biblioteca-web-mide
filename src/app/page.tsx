@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { libraryEntries } from '../library/catalog'
+import { publicAssetPath } from '../library/asset-path'
 import styles from './catalog.module.css'
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export default function LibraryPage() {
   return (
     <main className={styles.library}>
       <header className={styles.masthead}>
-        <img src="/dia-nu/mide.svg" alt="Museo Interactivo de Economía" width={104} height={32} />
+        <img src={publicAssetPath('/dia-nu/mide.svg')} alt="Museo Interactivo de Economía" width={104} height={32} />
       </header>
 
       <div className={styles.intro}>

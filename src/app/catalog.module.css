@@ -2,7 +2,8 @@
   --catalog-ink: #262420;
   --catalog-paper: #fcfaf5;
   --catalog-sand: #eae0cc;
-  --catalog-green: #76be21;
+  --catalog-accent: #644292;
+  --catalog-accent-text: #f3e3c0;
   --catalog-rule: #b8af9e;
   min-height: 100svh;
   padding-inline: max(1.25rem, calc((100vw - 82.5rem) / 2));
@@ -139,8 +140,8 @@
   margin-top: .3rem;
   padding-inline: 1.3rem;
   border: 1px solid var(--catalog-ink);
-  background: var(--catalog-green);
-  color: var(--catalog-ink);
+  background: var(--catalog-accent);
+  color: var(--catalog-accent-text);
   border-radius: 999px;
   font-weight: 500;
   text-decoration: none;
