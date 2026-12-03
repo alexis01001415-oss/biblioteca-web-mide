@@ -22,10 +22,16 @@ export const diaNuDemo: DiaNuContent = {
   directionsUrl: 'https://www.google.com/maps/search/?api=1&query=19.4356584%2C-99.1383332',
 }
 
+export type DiaNuLocationArtwork = {
+  animation: string
+  poster: string
+}
+
 export type DiaNuAssets = {
   poster: string
   reveal: string
   bento?: { dateISO: string; calendar: string; ticket: string }
+  location?: DiaNuLocationArtwork
   desktop: { directory: string; frames: number; width: number; height: number }
   mobile: { directory: string; frames: number; width: number; height: number }
 }
@@ -40,6 +46,10 @@ export function createDiaNuAssets(prefix = ''): DiaNuAssets {
       dateISO: diaNuDemo.dateISO,
       calendar: media + '/calendario.webp',
       ticket: media + '/boleto.webp',
+    },
+    location: {
+      animation: media + '/tacuba-lottie.json',
+      poster: media + '/tacuba-poster.webp',
     },
     desktop: { directory: sequences + '/desktop', frames: 72, width: 896, height: 700 },
     mobile: { directory: sequences + '/mobile', frames: 36, width: 640, height: 500 },

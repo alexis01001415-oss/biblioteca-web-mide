@@ -1,4 +1,4 @@
-import { directionsHref, type DiaNuAssets, type DiaNuContent } from './content'
+import { diaNuDemo, directionsHref, type DiaNuAssets, type DiaNuContent } from './content'
 import { DiaNuMapMotion } from './DiaNuMapMotion'
 import styles from './DiaNuBento.module.css'
 
@@ -9,6 +9,7 @@ type Props = {
 
 export function DiaNuBento({ content, assets }: Props) {
   const artwork = assets.bento?.dateISO === content.dateISO ? assets.bento : undefined
+  const location = content.address === diaNuDemo.address ? assets.location : undefined
 
   return (
     <section className={styles.bento} aria-label="Datos de la visita">
@@ -34,7 +35,7 @@ export function DiaNuBento({ content, assets }: Props) {
         </div>
 
         <div className={`${styles.card} ${styles.admission}`}>
-          <div className={artwork ? styles.visuallyHidden : styles.cardText}>
+          <div className={styles.cardText}>
             <h3 className={styles.cardTitle}>{content.admission}</h3>
             <p className={styles.cardBody}>{content.sponsorNote}</p>
           </div>
@@ -51,27 +52,13 @@ export function DiaNuBento({ content, assets }: Props) {
           )}
         </div>
 
-        <a
-          className={`${styles.card} ${styles.location}`}
+        <DiaNuMapMotion
+          key={location?.animation}
+          artwork={location}
           href={directionsHref(content.directionsUrl)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${content.address}, ${content.city}. Ver en el mapa en una pestaña nueva`}
-        >
-          <div className={styles.cardText}>
-            <h3 className={styles.cardTitle}>{content.address}</h3>
-            <p className={styles.cardBody}>{content.city}</p>
-          </div>
-          <div className={styles.locationFill} aria-hidden="true">
-            <div className={styles.cardText}>
-              <span className={styles.cardTitle}>{content.address}</span>
-              <span className={styles.cardBody}>{content.city}</span>
-            </div>
-          </div>
-          <div className={styles.locationMotion}>
-            <DiaNuMapMotion />
-          </div>
-        </a>
+          address={content.address}
+          city={content.city}
+        />
       </div>
     </section>
   )

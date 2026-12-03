@@ -8,6 +8,7 @@
     "check:types": "tsc --noEmit"
   },
   "dependencies": {
+    "lottie-web": "5.13.0",
     "next": "15.5.18",
     "react": "19.1.7",
     "react-dom": "19.1.7"

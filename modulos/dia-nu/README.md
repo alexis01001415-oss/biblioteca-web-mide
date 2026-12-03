@@ -11,15 +11,21 @@ import { diaNuAssets, diaNuDemo } from './content'
 <DiaNuSection id="dia-nu" content={diaNuDemo} assets={diaNuAssets} />
 ```
 
-El módulo usa Sharp Grotesk Book 15 instalada o configurada por el sitio, con respaldo de sistema. La secuencia usa Canvas 2D. El croquis de Tacuba 17 usa SVG animado y muestra el pin final con movimiento reducido. [Ubicación del MIDE](https://www.mide.org.mx/ven-al-mide).
+El módulo usa Sharp Grotesk Book 15 instalada o configurada por el sitio, con respaldo de sistema. La secuencia usa Canvas 2D. [Ubicación del MIDE](https://www.mide.org.mx/ven-al-mide).
+
+## Animación del croquis
+
+La composición vectorial de seis segundos, creada en After Effects y exportada con Bodymovin 5.12.2, transforma el logotipo de la colaboración Nu–MIDE en el pin de Tacuba 17. El archivo [Lottie](assets/tacuba-lottie.json) y el [fotograma estático](assets/tacuba-poster.webp) se incluyen en el ZIP.
+
+Instala `lottie-web@5.13.0` en el proyecto que integre el módulo. La variante ligera se carga cuando la tarjeta entra en pantalla. El loop se pausa fuera de pantalla y se puede pausar manualmente. Con la preferencia de movimiento reducido se muestra el fotograma del croquis.
 
 ## Calendario del bento
 
-El [calendario](assets/calendario.webp) se generó con la herramienta integrada de imágenes y se exportó a WebP con transparencia. El texto de la fecha y el horario también aparece en HTML.
+El [calendario](assets/calendario.webp) se generó con la herramienta integrada de imágenes a partir de la referencia visual. Se optimizó a WebP de 864 × 864 px. La fecha y el horario también aparecen como texto en la tarjeta.
 
 <details>
 <summary>Prompt de generación</summary>
 
-Use case: product-mockup. Generate one isolated photorealistic tabletop flip calendar to sit on a very pale lavender card for a Mexican museum event. Transparent background and crisp alpha. A premium freestanding calendar on a sturdy archival dark-purple triangular cardboard stand, with a single thick ivory paper face and 5 realistic compact brushed-metal binder rings along the top. Its visible front page is mostly face-on with gentle three-quarter depth to the right, styled as editorial product photography. The date has only these three perfectly legible, accurately typeset lines, centered and in order: "DOMINGO", "13", "DICIEMBRE 2026". The deep Nu purple #644292 number 13 is very large and unmistakable, centered on the ivory face; smaller uppercase weekday and month. No calendar grid, no other numbers or words, no branding, symbols, decorations, other objects or background elements. Palette deep Nu purple #644292, lavender #CCB8DA, cream #F3E3C0, natural metallic rings. Soft studio lighting, subtle paper and cardboard material realism, physically plausible construction. Around the entire product leave 8% to 12% clear transparent margin and keep the object fully in frame with ample surrounding alpha. Broad almost-square composition, front date easily read at a displayed width of 300 pixels. No harsh shadow or backdrop.
+Use case: product-mockup. Create original photorealistic 3D campaign art for the date card of Día Nu en el MIDE. The supplied image is a style and composition reference only: overhead close-up calendar, physically curled pinned note, rounded rolled edge, studio shadows. Reimagine this as sophisticated Blender/Cycles-quality product CGI in the Nu purple palette, with original composition and event information. Use a quiet ivory calendar sheet with an elegant lavender date-cell grid in perspective. Place a generously sized dark violet #644292 paper note on it, tilted a few degrees, pinned through the top by a small premium gloss-purple thumbtack. Give one lower corner a tactile three-dimensional paper curl with believable thickness and a soft directional contact shadow. The important center of the pinned note has only these three lines in bold modern cream typography, crisply legible even when displayed at 300px: "DOMINGO", then a very large "13", then "DICIEMBRE 2026". Those are the only characters anywhere in the entire image. The surrounding calendar cells show delicate ruled lines but remain unnumbered. The typography follows the slight angle of the paper but stays easy to read. Intentionally balanced square close crop with safe margins around the entire central note. Nu purple #644292, muted lavender #CCB8DA, warm cream #FFFAEE and #F3E3C0. Soft high-quality studio lighting, visible real paper grain and subtle specular reflections on the tack. No previous blue or orange palette, no July dates, logos, slogans, accessory objects, fake lettering, or upright desk calendar. Opaque, warm ivory calendar-paper background fills the frame.
 
 </details>

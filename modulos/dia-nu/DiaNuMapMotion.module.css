@@ -1,123 +1,52 @@
 .graphic {
-  --motion-duration: 2.6s;
-  display: block;
-  width: 100%;
-  height: auto;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
   aspect-ratio: 380 / 174;
   overflow: hidden;
   border-radius: .8rem;
-  pointer-events: none;
-  font-family: var(--body, sans-serif);
+  background: #f8eed9;
 }
 
-.streetLabels {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .035em;
+.poster,
+.player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.stopLabel {
-  font-size: 11px;
-  font-weight: 600;
+.poster { object-fit: contain; }
+
+.player { visibility: hidden; }
+.graphic[data-ready='true'] .poster { visibility: hidden; }
+.graphic[data-ready='true'] .player { visibility: visible; }
+
+.playback {
+  position: absolute;
+  z-index: 3;
+  inset-inline-start: calc(var(--card-padding) + .4rem);
+  inset-block-end: calc(var(--card-padding) + .4rem);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fffaee;
+  color: #54366e;
+  cursor: pointer;
 }
 
-.metroSymbol {
-  font: 700 7px/1 sans-serif;
+.playback:hover { background: #eee5f5; }
+.playback:focus-visible {
+  outline: 2px solid #54366e;
+  outline-offset: 2px;
 }
 
-.destination {
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.route {
-  fill: none;
-  stroke: #9167AE;
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-}
-
-.arrival {
-  opacity: .42;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.object {
-  transform: scale(.72);
-  transform-origin: 0 0;
-}
-
-.boxFaces { opacity: 0; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .graphic[data-motion='playing'] .map {
-    animation: mapArrives var(--motion-duration) ease-out both;
-  }
-
-  .graphic[data-motion='playing'] .object {
-    animation: pinTravels var(--motion-duration) cubic-bezier(.25,.72,.35,1) both;
-  }
-
-  .graphic[data-motion='playing'] .boxFaces {
-    animation: foldFacets var(--motion-duration) ease-out both;
-  }
-
-  .graphic[data-motion='playing'] .pinCenter {
-    animation: revealPinCenter var(--motion-duration) ease-out both;
-  }
-
-  .graphic[data-motion='playing'] .route {
-    animation: drawRoute var(--motion-duration) ease-out both;
-  }
-
-  .graphic[data-motion='playing'] .destination {
-    animation: identifyMuseum var(--motion-duration) ease-out both;
-  }
-
-  .graphic[data-motion='playing'] .arrival {
-    animation: landPin var(--motion-duration) ease-out both;
-  }
-}
-
-@keyframes mapArrives {
-  0%, 14% { opacity: .22; }
-  62%, 100% { opacity: 1; }
-}
-
-@keyframes pinTravels {
-  0% { transform: translate(-125px, 13px) scale(1); }
-  15% { transform: translate(-125px, 9px) scale(1); }
-  43% { transform: translate(-125px, 0) scale(.88); }
-  60% { transform: translate(-55px, -25px) scale(.8); }
-  76% { transform: translate(0, 0) scale(.72); }
-  82% { transform: translate(0, 1px) scale(.74, .69); }
-  92%, 100% { transform: scale(.72); }
-}
-
-@keyframes foldFacets {
-  0%, 16% { opacity: 1; }
-  36%, 100% { opacity: 0; }
-}
-
-@keyframes revealPinCenter {
-  0%, 32% { opacity: 0; }
-  47%, 100% { opacity: 1; }
-}
-
-@keyframes drawRoute {
-  0%, 54% { stroke-dashoffset: 1; }
-  85%, 100% { stroke-dashoffset: 0; }
-}
-
-@keyframes identifyMuseum {
-  0%, 75% { opacity: 0; }
-  91%, 100% { opacity: 1; }
-}
-
-@keyframes landPin {
-  0%, 76% { opacity: 0; transform: scale(.55); }
-  84% { opacity: .63; }
-  100% { opacity: .42; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  .graphic[data-ready='true'] .poster { visibility: visible; }
+  .graphic[data-ready='true'] .player { visibility: hidden; }
+  .playback { display: none; }
 }
