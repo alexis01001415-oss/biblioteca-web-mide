@@ -22,31 +22,7 @@
 .graphic[data-ready='true'] .poster { visibility: hidden; }
 .graphic[data-ready='true'] .player { visibility: visible; }
 
-.playback {
-  position: absolute;
-  z-index: 3;
-  inset-inline-start: calc(var(--card-padding) + .4rem);
-  inset-block-end: calc(var(--card-padding) + .4rem);
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: #fffaee;
-  color: #54366e;
-  cursor: pointer;
-}
-
-.playback:hover { background: #eee5f5; }
-.playback:focus-visible {
-  outline: 2px solid #54366e;
-  outline-offset: 2px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .graphic[data-ready='true'] .poster { visibility: visible; }
   .graphic[data-ready='true'] .player { visibility: hidden; }
-  .playback { display: none; }
 }

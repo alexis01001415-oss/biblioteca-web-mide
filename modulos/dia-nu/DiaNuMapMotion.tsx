@@ -16,10 +16,7 @@ type Props = {
 export function DiaNuMapMotion({ artwork, href, address, city }: Props) {
   const graphic = useRef<HTMLDivElement>(null)
   const player = useRef<HTMLDivElement>(null)
-  const animation = useRef<AnimationItem | null>(null)
-  const manuallyPaused = useRef(false)
   const [ready, setReady] = useState(false)
-  const [paused, setPaused] = useState(false)
   const animationPath = artwork?.animation
 
   useEffect(() => {
@@ -29,15 +26,16 @@ export function DiaNuMapMotion({ artwork, href, address, city }: Props) {
     if (!path || !area || !container) return
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let animation: AnimationItem | undefined
     let visible = !('IntersectionObserver' in window)
     let requested = false
     let disposed = false
 
     function updatePlayback() {
-      if (visible && !document.hidden && !motion.matches && !manuallyPaused.current) {
-        animation.current?.play()
+      if (visible && !document.hidden && !motion.matches) {
+        animation?.play()
       } else {
-        animation.current?.pause()
+        animation?.pause()
       }
     }
 
@@ -59,14 +57,14 @@ export function DiaNuMapMotion({ artwork, href, address, city }: Props) {
           autoplay: false,
           path,
         })
-        animation.current = item
+        animation = item
         item.addEventListener('DOMLoaded', () => {
           setReady(true)
           updatePlayback()
         })
         item.addEventListener('data_failed', () => {
           item.destroy()
-          animation.current = null
+          animation = undefined
           setReady(false)
         })
       }).catch(() => {
@@ -83,9 +81,9 @@ export function DiaNuMapMotion({ artwork, href, address, city }: Props) {
       : undefined
 
     function handleMotionPreference() {
-      if (motion.matches && animation.current) {
-        animation.current.destroy()
-        animation.current = null
+      if (motion.matches && animation) {
+        animation.destroy()
+        animation = undefined
         requested = false
         setReady(false)
       }
@@ -108,71 +106,43 @@ export function DiaNuMapMotion({ artwork, href, address, city }: Props) {
       observer?.disconnect()
       motion.removeEventListener('change', handleMotionPreference)
       document.removeEventListener('visibilitychange', handleVisibility)
-      animation.current?.destroy()
-      animation.current = null
+      animation?.destroy()
+      animation = undefined
     }
   }, [animationPath])
 
-  function togglePlayback() {
-    const item = animation.current
-    if (!item) return
-    const nextPaused = !manuallyPaused.current
-    manuallyPaused.current = nextPaused
-    setPaused(nextPaused)
-    if (nextPaused) item.pause()
-    else item.play()
-  }
-
   return (
-    <div className={bento.locationShell}>
-      <a
-        className={`${bento.card} ${bento.location}`}
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${address}, ${city}. Ver en el mapa en una pestaña nueva`}
-      >
+    <a
+      className={`${bento.card} ${bento.location}`}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${address}, ${city}. Ver en el mapa en una pestaña nueva`}
+    >
+      <div className={bento.cardText}>
+        <h3 className={bento.cardTitle}>{address}</h3>
+        <p className={bento.cardBody}>{city}</p>
+      </div>
+      <div className={bento.locationFill} aria-hidden="true">
         <div className={bento.cardText}>
-          <h3 className={bento.cardTitle}>{address}</h3>
-          <p className={bento.cardBody}>{city}</p>
+          <span className={bento.cardTitle}>{address}</span>
+          <span className={bento.cardBody}>{city}</span>
         </div>
-        <div className={bento.locationFill} aria-hidden="true">
-          <div className={bento.cardText}>
-            <span className={bento.cardTitle}>{address}</span>
-            <span className={bento.cardBody}>{city}</span>
-          </div>
+      </div>
+      {artwork && (
+        <div ref={graphic} className={styles.graphic} data-ready={ready} aria-hidden="true">
+          <img
+            className={styles.poster}
+            src={artwork.poster}
+            width={380}
+            height={174}
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
+          <div ref={player} className={styles.player} />
         </div>
-        {artwork && (
-          <div ref={graphic} className={styles.graphic} data-ready={ready} aria-hidden="true">
-            <img
-              className={styles.poster}
-              src={artwork.poster}
-              width={380}
-              height={174}
-              loading="lazy"
-              decoding="async"
-              alt=""
-            />
-            <div ref={player} className={styles.player} />
-          </div>
-        )}
-      </a>
-      {artwork && ready && (
-        <button
-          type="button"
-          className={styles.playback}
-          aria-label={paused ? 'Reanudar animación del mapa' : 'Pausar animación del mapa'}
-          onClick={togglePlayback}
-        >
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-            {paused ? (
-              <path d="M5 2.8 13 8l-8 5.2z" fill="currentColor" />
-            ) : (
-              <path d="M5.5 3.5v9m5-9v9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            )}
-          </svg>
-        </button>
       )}
-    </div>
+    </a>
   )
 }

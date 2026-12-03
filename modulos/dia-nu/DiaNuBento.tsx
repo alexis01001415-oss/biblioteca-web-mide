@@ -25,8 +25,8 @@ export function DiaNuBento({ content, assets }: Props) {
             <img
               className={styles.calendar}
               src={artwork.calendar}
-              width={864}
-              height={864}
+              width={1000}
+              height={820}
               loading="lazy"
               decoding="async"
               alt=""
@@ -40,15 +40,17 @@ export function DiaNuBento({ content, assets }: Props) {
             <p className={styles.cardBody}>{content.sponsorNote}</p>
           </div>
           {artwork && (
-            <img
-              className={styles.ticket}
-              src={artwork.ticket}
-              width={843}
-              height={404}
-              loading="lazy"
-              decoding="async"
-              alt=""
-            />
+            <div className={styles.ticketStage}>
+              <img
+                className={styles.ticket}
+                src={artwork.ticket}
+                width={843}
+                height={404}
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+            </div>
           )}
         </div>
 
