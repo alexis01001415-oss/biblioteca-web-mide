@@ -19,7 +19,7 @@ export const diaNuDemo: DiaNuContent = {
   hours: '9:00 a 18:00 h',
   address: 'Tacuba 17, Centro Histórico',
   city: 'Ciudad de México',
-  directionsUrl: 'https://www.google.com/maps/search/?api=1&query=19.4356584%2C-99.1383332',
+  directionsUrl: 'https://www.google.com/maps/place/MIDE,+Museo+Interactivo+de+Econom%C3%ADa/@19.4354735,-99.1380609,19.09z/data=!4m6!3m5!1s0x85d1f92cf20ea183:0x2cf06c7f4a8f31ff!8m2!3d19.4355494!4d-99.138346!16s%2Fm%2F0bbvl9j?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D',
 }
 
 export type DiaNuLocationArtwork = {
