@@ -9,7 +9,7 @@
   width: 90%;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
   grid-template-rows: repeat(2, minmax(0, auto));
   gap: clamp(.85rem, 1.5vw, 1.6rem);
 }
@@ -50,6 +50,7 @@
   grid-row: 1 / span 2;
   display: grid;
   align-content: space-between;
+  gap: 1.2rem;
   background: #f8f3fb;
 }
 
@@ -58,28 +59,52 @@
   color: var(--nu);
 }
 
-.render {
-  justify-self: end;
-  align-self: end;
-  width: min(100%, 40rem);
-  height: auto;
+.calendar {
   display: block;
-  margin-block: -8% -1%;
-}
-
-.admission, .location, .locationFill {
-  display: grid;
-  align-content: center;
+  justify-self: center;
+  align-self: end;
+  width: min(100%, 29rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
 }
 
 .admission {
+  display: grid;
+  place-items: center;
+  min-height: clamp(11.5rem, 16vw, 16.5rem);
   background: #eee5f5;
 }
 
+.ticket {
+  display: block;
+  width: min(100%, 31rem);
+  height: auto;
+  object-fit: contain;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .location {
+  display: grid;
+  gap: clamp(.9rem, 1.6vw, 1.4rem);
+  align-content: start;
   color: var(--nu);
   background: var(--nu-cream);
   text-decoration: none;
+}
+
+.locationMotion {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
 }
 
 .location .cardTitle {
@@ -93,6 +118,8 @@
   z-index: 1;
   inset: 0;
   padding: var(--card-padding);
+  display: grid;
+  align-content: start;
   background: var(--nu);
   color: var(--nu-cream);
   clip-path: inset(0 100% 0 0);
@@ -138,14 +165,15 @@
   .date {
     grid-column: 1 / -1;
     grid-row: auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+    align-items: center;
   }
-  .render { width: min(84%, 33rem); }
 }
 
 @media (max-width: 540px) {
   .bento { --bento-title: clamp(2.125rem, 9vw, 2.85rem); }
   .grid { grid-template-columns: minmax(0, 1fr); }
-  .render { width: 100%; }
+  .date { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

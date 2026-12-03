@@ -1,4 +1,5 @@
 import { directionsHref, type DiaNuAssets, type DiaNuContent } from './content'
+import { DiaNuMapMotion } from './DiaNuMapMotion'
 import styles from './DiaNuBento.module.css'
 
 type Props = {
@@ -7,6 +8,8 @@ type Props = {
 }
 
 export function DiaNuBento({ content, assets }: Props) {
+  const artwork = assets.bento?.dateISO === content.dateISO ? assets.bento : undefined
+
   return (
     <section className={styles.bento} aria-label="Datos de la visita">
       <div className={styles.grid}>
@@ -17,22 +20,35 @@ export function DiaNuBento({ content, assets }: Props) {
             </h3>
             <p className={styles.cardBody}>{content.hours}</p>
           </div>
-          <img
-            className={styles.render}
-            src={assets.reveal}
-            width={896}
-            height={700}
-            loading="lazy"
-            decoding="async"
-            alt=""
-          />
+          {artwork && (
+            <img
+              className={styles.calendar}
+              src={artwork.calendar}
+              width={864}
+              height={864}
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+          )}
         </div>
 
         <div className={`${styles.card} ${styles.admission}`}>
-          <div className={styles.cardText}>
+          <div className={artwork ? styles.visuallyHidden : styles.cardText}>
             <h3 className={styles.cardTitle}>{content.admission}</h3>
             <p className={styles.cardBody}>{content.sponsorNote}</p>
           </div>
+          {artwork && (
+            <img
+              className={styles.ticket}
+              src={artwork.ticket}
+              width={843}
+              height={404}
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+          )}
         </div>
 
         <a
@@ -51,6 +67,9 @@ export function DiaNuBento({ content, assets }: Props) {
               <span className={styles.cardTitle}>{content.address}</span>
               <span className={styles.cardBody}>{content.city}</span>
             </div>
+          </div>
+          <div className={styles.locationMotion}>
+            <DiaNuMapMotion />
           </div>
         </a>
       </div>

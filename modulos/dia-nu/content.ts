@@ -25,6 +25,7 @@ export const diaNuDemo: DiaNuContent = {
 export type DiaNuAssets = {
   poster: string
   reveal: string
+  bento?: { dateISO: string; calendar: string; ticket: string }
   desktop: { directory: string; frames: number; width: number; height: number }
   mobile: { directory: string; frames: number; width: number; height: number }
 }
@@ -35,6 +36,11 @@ export function createDiaNuAssets(prefix = ''): DiaNuAssets {
   return {
     poster: sequences + '/poster.webp',
     reveal: sequences + '/reveal.webp',
+    bento: {
+      dateISO: diaNuDemo.dateISO,
+      calendar: media + '/calendario.webp',
+      ticket: media + '/boleto.webp',
+    },
     desktop: { directory: sequences + '/desktop', frames: 72, width: 896, height: 700 },
     mobile: { directory: sequences + '/mobile', frames: 36, width: 640, height: 500 },
   }
