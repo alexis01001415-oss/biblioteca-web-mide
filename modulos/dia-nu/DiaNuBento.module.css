@@ -1,0 +1,157 @@
+.bento {
+  --bento-ink: #392653;
+  --bento-title: 4rem;
+  padding-block: clamp(1.5rem, 4.5vw, 4.5rem) clamp(3rem, 7.5vw, 7rem);
+  color: var(--bento-ink);
+}
+
+.grid {
+  width: 90%;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, auto));
+  gap: clamp(.85rem, 1.5vw, 1.6rem);
+}
+
+.card {
+  --card-padding: clamp(1.25rem, 3.2vw, 3.25rem);
+  --card-radius: clamp(1rem, 1.8vw, 1.8rem);
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: var(--card-padding);
+  overflow: hidden;
+  border-radius: var(--card-radius);
+}
+
+.cardText {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .65rem;
+}
+
+.cardTitle {
+  display: block;
+  margin: 0;
+  font: 400 var(--bento-title)/1.04 var(--display);
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+.cardBody {
+  display: block;
+  margin: 0;
+  font: 400 16px/1.55 var(--body);
+}
+
+.date {
+  grid-row: 1 / span 2;
+  display: grid;
+  align-content: space-between;
+  background: #f8f3fb;
+}
+
+.date .cardTitle {
+  max-width: 15ch;
+  color: var(--nu);
+}
+
+.render {
+  justify-self: end;
+  align-self: end;
+  width: min(100%, 40rem);
+  height: auto;
+  display: block;
+  margin-block: -8% -1%;
+}
+
+.admission, .location, .locationFill {
+  display: grid;
+  align-content: center;
+}
+
+.admission {
+  background: #eee5f5;
+}
+
+.location {
+  color: var(--nu);
+  background: var(--nu-cream);
+  text-decoration: none;
+}
+
+.location .cardTitle {
+  text-decoration: underline;
+  text-decoration-thickness: .025em;
+  text-underline-offset: .12em;
+}
+
+.locationFill {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: var(--card-padding);
+  background: var(--nu);
+  color: var(--nu-cream);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  transition: clip-path .42s cubic-bezier(.22,.75,.24,1);
+}
+
+@media (hover: hover) {
+  .location:hover .locationFill { clip-path: inset(0); }
+}
+
+.location:focus-visible .locationFill { clip-path: inset(0); }
+.location:focus-visible {
+  outline: 2px solid var(--nu);
+  outline-offset: 4px;
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 58%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      animation: diaNuCardIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 58%;
+    }
+    .card:focus-visible { animation: none; }
+  }
+}
+
+@keyframes diaNuCardIn {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
+}
+
+@media (max-width: 1023px) {
+  .bento { --bento-title: clamp(2rem, 6.15vw, 3.6rem); }
+}
+
+@media (max-width: 830px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+  }
+  .date {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .render { width: min(84%, 33rem); }
+}
+
+@media (max-width: 540px) {
+  .bento { --bento-title: clamp(2.125rem, 9vw, 2.85rem); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .render { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .locationFill { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .locationFill { display: none; }
+}

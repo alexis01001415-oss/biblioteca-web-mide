@@ -66,10 +66,6 @@ export function DiaNuStory({ assets, content, titleId }: Props) {
                 <span className={styles.hours}>de {content.hours}</span>
               </p>
               <p>{content.intro}</p>
-              <div className={styles.admissionNote}>
-                <strong>{content.admission}</strong>
-                <p>{content.sponsorNote}</p>
-              </div>
             </div>
             <div className={styles.chapter} data-scene="open">
               <h3 className={styles.sceneTitle}>Descubre alternativas para tu vida cotidiana</h3>
