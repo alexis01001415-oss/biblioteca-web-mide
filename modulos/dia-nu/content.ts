@@ -11,12 +11,12 @@ export type DiaNuContent = {
 }
 
 export const diaNuDemo: DiaNuContent = {
-  intro: 'Explora cómo el dinero y la economía forman parte de las decisiones de todos los días.',
+  intro: 'La economía también se construye con tus decisiones en la vida cotidiana. Nu y el MIDE te invitan a descubrir cómo.',
   admission: 'Entrada gratis',
   sponsorNote: 'La entrada va por cuenta de Nu.',
   dateISO: '2026-12-13',
   dateLabel: 'Domingo 13 de diciembre',
-  hours: '09:00 a 18:00 h',
+  hours: '9:00 a 18:00 h',
   address: 'Tacuba 17, Centro Histórico',
   city: 'Ciudad de México',
   directionsUrl: 'https://www.google.com/maps/search/?api=1&query=19.4356584%2C-99.1383332',

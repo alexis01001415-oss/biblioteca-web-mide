@@ -61,13 +61,23 @@ export function DiaNuStory({ assets, content, titleId }: Props) {
                 <span className={styles.titleLine}>Día <span className={styles.nuWord}>Nu</span></span>{' '}
                 <span className={styles.titleLine}>en el MIDE</span>
               </h2>
-              <p>
-                <time dateTime={content.dateISO}>{content.dateLabel}</time>,{' '}<span className={styles.hours}>de {content.hours}</span>. {content.intro}
+              <p className={styles.schedule}>
+                <time dateTime={content.dateISO}>{content.dateLabel}</time>,{' '}
+                <span className={styles.hours}>de {content.hours}</span>
               </p>
+              <p>{content.intro}</p>
+              <div className={styles.admissionNote}>
+                <strong>{content.admission}</strong>
+                <p>{content.sponsorNote}</p>
+              </div>
             </div>
-            <div className={styles.chapter} data-scene="open" aria-hidden="true">
-              <div className={styles.sceneTitle}>La curiosidad<br />abre puertas.</div>
-              <p>Nu y el MIDE se unen para acercar la educación financiera a niñas, niños, jóvenes y sus familias.</p>
+            <div className={styles.chapter} data-scene="open">
+              <h3 className={styles.sceneTitle}>Descubre alternativas para tu vida cotidiana</h3>
+              <div className={styles.activityCopy}>
+                <p>En esta ocasión, hallarás detalles sobre cómo funcionan bancos como Nu a través de la dinámica «Pasaporte Financiero».</p>
+                <p>Explora el museo y cumple los retos. Podrías ganar un obsequio*.</p>
+                <p className={styles.terms}>*Consulta los términos y condiciones el día Nu en el MIDE.</p>
+              </div>
             </div>
             <div className={styles.chapter} data-scene="reveal" aria-hidden="true">
               {day && month ? (
@@ -76,7 +86,7 @@ export function DiaNuStory({ assets, content, titleId }: Props) {
                   <span className={styles.month}>de {month}</span>
                 </div>
               ) : <div className={styles.sceneTitle}>{content.dateLabel}</div>}
-              <p><strong>{content.admission}</strong> · {content.hours}</p>
+              <p className={styles.closingAdmission}><strong>{content.admission}</strong> · {content.hours}</p>
             </div>
           </div>
           <div className={styles.stageVisual} aria-hidden="true">
