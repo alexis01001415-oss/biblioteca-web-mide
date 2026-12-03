@@ -21,4 +21,4 @@ Instala `lottie-web@5.13.0` en el proyecto que integre el módulo. La variante l
 
 ## Calendario del bento
 
-El [calendario](assets/calendario-3d.webp) se modeló y renderizó en Blender. Se exportó como WebP con transparencia. La fecha y el horario también aparecen como texto en la tarjeta.
+El [calendario](assets/calendario-3d-nu.webp) se renderizó en Blender con los materiales del proyecto de la caja y el boleto. Se exportó como WebP con transparencia. La fecha y el horario también aparecen como texto en la tarjeta.

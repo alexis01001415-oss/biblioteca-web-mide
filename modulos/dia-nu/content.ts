@@ -44,7 +44,7 @@ export function createDiaNuAssets(prefix = ''): DiaNuAssets {
     reveal: sequences + '/reveal.webp',
     bento: {
       dateISO: diaNuDemo.dateISO,
-      calendar: media + '/calendario-3d.webp',
+      calendar: media + '/calendario-3d-nu.webp',
       ticket: media + '/boleto.webp',
     },
     location: {
