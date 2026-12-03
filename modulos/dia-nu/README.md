@@ -15,10 +15,12 @@ El módulo usa Sharp Grotesk Book 15 instalada o configurada por el sitio, con r
 
 ## Animación del croquis
 
-La composición vectorial de seis segundos, creada en After Effects y exportada con Bodymovin 5.12.2, transforma el logotipo de la colaboración Nu–MIDE en el pin de Tacuba 17. El archivo [Lottie](assets/tacuba-lottie.json) y el [fotograma estático](assets/tacuba-poster.webp) se incluyen en el ZIP.
+La composición vectorial de seis segundos, creada en After Effects y exportada con Bodymovin 5.12.2, transforma el logotipo de la colaboración Nu–MIDE en el pin del Museo Interactivo de Economía. El archivo [Lottie](assets/tacuba-allende-lottie.json) y el [fotograma estático](assets/tacuba-allende-poster.webp) se incluyen en el ZIP.
+
+El croquis sitúa el museo al poniente de Metro Allende y muestra el tramo por la calle de Tacuba. [Ubicación de Metro Allende](https://www.mexicocity.cdmx.gob.mx/venues/metro-allende/).
 
 Instala `lottie-web@5.13.0` en el proyecto que integre el módulo. La variante ligera se carga cuando la tarjeta entra en pantalla. El loop arranca automáticamente al entrar en pantalla y se pausa al salir. Con la preferencia de movimiento reducido se muestra el fotograma del croquis.
 
 ## Calendario del bento
 
-El [calendario](assets/calendario-3d-nu.webp) se renderizó en Blender con los materiales del proyecto de la caja y el boleto. Se exportó como WebP con transparencia. La fecha y el horario también aparecen como texto en la tarjeta.
+El [calendario](assets/calendario-hoja-blanca.webp) se renderizó en Blender con hoja blanca, tipografía morada y materiales del proyecto de la caja y el boleto en el soporte. Se exportó como WebP con transparencia. La fecha y el horario también aparecen como texto en la tarjeta.
