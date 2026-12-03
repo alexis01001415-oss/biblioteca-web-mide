@@ -9,15 +9,13 @@ type Props = {
   assets: DiaNuAssets
   content: DiaNuContent
   titleId: string
-  headingLevel: 1 | 2
 }
 
 const dateFormatter = new Intl.DateTimeFormat('es-MX', {
   day: 'numeric', month: 'long', timeZone: 'UTC',
 })
 
-export function DiaNuStory({ assets, content, titleId, headingLevel }: Props) {
-  const Heading = headingLevel === 1 ? 'h1' : 'h2'
+export function DiaNuStory({ assets, content, titleId }: Props) {
   const story = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const date = new Date(content.dateISO + 'T00:00:00Z')
@@ -62,25 +60,25 @@ export function DiaNuStory({ assets, content, titleId, headingLevel }: Props) {
           </div>
           <div className={styles.chapters}>
             <div className={styles.chapter} data-scene="intro">
-              <Heading id={titleId} className={styles.heading}>
-                <span>{content.title}</span>
-                <span className={styles.venueLine}>{content.venueLine}</span>
-              </Heading>
-              <p className={styles.intro}>
+              <h2 id={titleId} className={styles.heading}>
+                <span className={styles.titleLine}>Día <span className={styles.highlight}>Nu</span></span>{' '}
+                <span className={styles.titleLine}>en el MIDE</span>
+              </h2>
+              <p>
                 <time dateTime={content.dateISO}>{content.dateLabel}</time>,{' '}<span className={styles.hours}>de {content.hours}</span>. {content.intro}
               </p>
             </div>
             <div className={styles.chapter} data-scene="open" aria-hidden="true">
-              <p className={styles.sceneTitle}>La curiosidad<br />abre puertas.</p>
+              <div className={styles.sceneTitle}>La curiosidad<br />abre puertas.</div>
               <p>Nu y el MIDE se unen para acercar la educación financiera a niñas, niños, jóvenes y sus familias.</p>
             </div>
             <div className={styles.chapter} data-scene="reveal" aria-hidden="true">
               {day && month ? (
-                <p className={styles.displayDate}>
+                <div className={styles.displayDate}>
                   <span className={styles.day}>{day}</span>
                   <span className={styles.month}>de {month}</span>
-                </p>
-              ) : <p className={styles.sceneTitle}>{content.dateLabel}</p>}
+                </div>
+              ) : <div className={styles.sceneTitle}>{content.dateLabel}</div>}
               <p><strong>{content.admission}</strong> · {content.hours}</p>
             </div>
           </div>

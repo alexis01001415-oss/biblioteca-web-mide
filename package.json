@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --hostname 127.0.0.1 --port 4174",
-    "build": "next build",
+    "dev": "node scripts/prepare-modules.mjs && next dev --hostname 127.0.0.1 --port 4174",
+    "build": "node scripts/prepare-modules.mjs && next build",
     "check:types": "tsc --noEmit"
   },
   "dependencies": {

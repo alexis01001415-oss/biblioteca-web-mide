@@ -1,21 +1,33 @@
 import { publicAssetPath } from './asset-path'
 
-export type LibraryEntry = {
+type LibraryModule = {
   slug: string
-  href: string
-  kind: 'Componente' | 'Sección' | 'Página'
   title: string
-  description: string
-  preview: { src: string; width: number; height: number }
+  folderUrl: string
+  downloadUrl: string
 }
 
-export const libraryEntries: readonly LibraryEntry[] = [
+type LibraryPage = {
+  slug: string
+  title: string
+  href: string
+  modules: readonly LibraryModule[]
+}
+
+const repository = 'https://github.com/alexis01001415-oss/biblioteca-web-mide'
+
+export const libraryPages: readonly LibraryPage[] = [
   {
     slug: 'dia-nu',
-    href: '/secciones/dia-nu/',
-    kind: 'Sección',
     title: 'Día Nu en el MIDE',
-    description: 'Una caja se abre al desplazarte y revela el boleto del Día Nu. La secuencia enlaza animación 3D, tipografía y los datos de la visita.',
-    preview: { src: publicAssetPath('/dia-nu/sequences/reveal.webp'), width: 896, height: 700 },
+    href: '/secciones/dia-nu/',
+    modules: [
+      {
+        slug: 'dia-nu',
+        title: 'Día Nu',
+        folderUrl: repository + '/tree/main/modulos/dia-nu',
+        downloadUrl: publicAssetPath('/descargas/dia-nu.zip'),
+      },
+    ],
   },
 ]

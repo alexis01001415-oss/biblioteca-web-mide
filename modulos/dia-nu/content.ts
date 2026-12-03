@@ -1,6 +1,4 @@
 export type DiaNuContent = {
-  title: string
-  venueLine: string
   intro: string
   admission: string
   sponsorNote: string
@@ -13,8 +11,6 @@ export type DiaNuContent = {
 }
 
 export const diaNuDemo: DiaNuContent = {
-  title: 'Día Nu',
-  venueLine: 'en el MIDE',
   intro: 'Explora cómo el dinero y la economía forman parte de las decisiones de todos los días.',
   admission: 'Entrada gratis',
   sponsorNote: 'La entrada va por cuenta de Nu.',
@@ -35,7 +31,7 @@ export type DiaNuAssets = {
 }
 
 export function createDiaNuAssets(prefix = ''): DiaNuAssets {
-  const media = prefix + '/dia-nu'
+  const media = prefix + '/modulos/dia-nu'
   const sequences = media + '/sequences'
   return {
     lockup: media + '/mide-nu.svg',

@@ -7,16 +7,15 @@ type Props = {
   content: DiaNuContent
   assets: DiaNuAssets
   id: string
-  headingLevel?: 1 | 2
 }
 
-export function DiaNuSection({ content, assets, id, headingLevel = 2 }: Props) {
+export function DiaNuSection({ content, assets, id }: Props) {
   const titleId = id + '-titulo'
 
   return (
     <section className={styles.module} id={id} aria-labelledby={titleId} lang="es-MX">
-      <DiaNuStory assets={assets} content={content} titleId={titleId} headingLevel={headingLevel} />
-      <DiaNuBento assets={assets} content={content} headingLevel={headingLevel === 1 ? 2 : 3} />
+      <DiaNuStory assets={assets} content={content} titleId={titleId} />
+      <DiaNuBento assets={assets} content={content} />
     </section>
   )
 }

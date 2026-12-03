@@ -1,0 +1,193 @@
+.bento {
+  --bento-ink: #392653;
+  --bento-title: 4rem;
+  padding-block: clamp(1.5rem, 4.5vw, 4.5rem) clamp(3rem, 7.5vw, 7rem);
+  color: var(--bento-ink);
+}
+
+.grid {
+  width: 90%;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, auto));
+  gap: clamp(.85rem, 1.5vw, 1.6rem);
+}
+
+.card {
+  --card-padding: clamp(1.25rem, 3.2vw, 3.25rem);
+  --card-radius: clamp(1rem, 1.8vw, 1.8rem);
+  --card-line: #c2add37d;
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  padding: var(--card-padding);
+  overflow: hidden;
+  border: 1px solid var(--card-line);
+  border-radius: var(--card-radius);
+  box-shadow: 0 2px 5px #36204e08, 0 16px 28px -18px #36204e50;
+}
+
+.card::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(130deg, #64429209 0 1px, transparent 1px 6px);
+  mask-image: linear-gradient(135deg, #000, transparent 70%);
+  pointer-events: none;
+  content: '';
+}
+
+.cardText {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .65rem;
+}
+
+.cardTitle {
+  display: block;
+  margin: 0;
+  font: 400 var(--bento-title)/1.04 var(--display);
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+.cardBody {
+  display: block;
+  margin: 0;
+  font: 400 16px/1.55 var(--body);
+}
+
+.date {
+  grid-row: 1 / span 2;
+  display: grid;
+  align-content: space-between;
+  background: radial-gradient(ellipse at 74% 87%, #ccb8da85, transparent 66%), #f8f3fb;
+}
+
+.date .cardTitle {
+  max-width: 15ch;
+  color: var(--nu);
+}
+
+.render {
+  justify-self: end;
+  align-self: end;
+  width: min(100%, 40rem);
+  height: auto;
+  display: block;
+  margin-block: -8% -1%;
+  filter: drop-shadow(0 .75rem .9rem #36204e31);
+}
+
+.admission, .location, .locationFill {
+  display: grid;
+  align-content: space-between;
+  gap: clamp(1.1rem, 2.6vw, 2.5rem);
+}
+
+.admission {
+  --card-line: #d7c3988c;
+  background: radial-gradient(ellipse at 14% 0, #fffdf7, transparent 84%), var(--nu-cream);
+}
+
+.brand {
+  width: fit-content;
+  padding: .42rem .5rem;
+  border-radius: .45rem;
+  background: var(--nu);
+}
+
+.brand img {
+  width: clamp(5.8rem, 9.5vw, 8.75rem);
+  height: auto;
+  display: block;
+}
+
+.location {
+  --card-line: #bba7cfab;
+  color: inherit;
+  background: #f6effa;
+  text-decoration: none;
+}
+
+.direction {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font: 1.25rem/1 Arial, sans-serif;
+}
+
+.locationFill {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: var(--card-padding);
+  background: var(--nu);
+  color: var(--nu-cream);
+  clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+  transition: clip-path .42s cubic-bezier(.22,.75,.24,1);
+}
+
+@media (hover: hover) {
+  .location:hover .locationFill { clip-path: inset(0); }
+}
+
+.location:focus-visible .locationFill { clip-path: inset(0); }
+.location:focus-visible {
+  outline: 2px solid var(--nu);
+  outline-offset: 4px;
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 58%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .card {
+      animation: diaNuCardIn linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 58%;
+    }
+    .card:focus-visible { animation: none; }
+  }
+}
+
+@keyframes diaNuCardIn {
+  from { translate: 0 8px; }
+  to { translate: 0 0; }
+}
+
+@media (max-width: 1023px) {
+  .bento { --bento-title: clamp(2rem, 6.15vw, 3.6rem); }
+}
+
+@media (max-width: 830px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+  }
+  .date {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .render { width: min(84%, 33rem); }
+}
+
+@media (max-width: 540px) {
+  .bento { --bento-title: clamp(2.125rem, 9vw, 2.85rem); }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .render { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .locationFill { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .locationFill { display: none; }
+  .location { border-color: LinkText; }
+}
