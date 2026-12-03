@@ -35,6 +35,7 @@ export function attachSequence({ section, canvas, track }: SequenceOptions) {
   let direction = 1
   let previousChapter = -1
   let progress = -1
+  let framesUnavailable = false
   let geometryDirty = true
   let positionDirty = true
   let travel = 1
@@ -64,6 +65,7 @@ export function attachSequence({ section, canvas, track }: SequenceOptions) {
   }
 
   function fillQueue() {
+    if (framesUnavailable) return
     const candidates = [target]
     for (let distance = 1; distance <= forwardWindow; distance += 1) {
       candidates.push(target + distance * direction)
@@ -89,8 +91,9 @@ export function attachSequence({ section, canvas, track }: SequenceOptions) {
     }
 
     if (ready.size === 0 && pending.size === 0) {
-      stopPlayback()
-      section.dataset.sequence = 'static'
+      // Keep the scroll chapters available using the built-in stills.
+      framesUnavailable = true
+      section.dataset.frameFailed = 'true'
     }
   }
 
@@ -189,6 +192,7 @@ export function attachSequence({ section, canvas, track }: SequenceOptions) {
     surface.clearRect(0, 0, track.width, track.height)
     section.style.removeProperty('--scene-progress')
     delete section.dataset.frameReady
+    delete section.dataset.frameFailed
     delete section.dataset.chapter
   }
 

@@ -182,6 +182,8 @@
 .story[data-sequence="on"] .storyPoster { display: block; }
 .story[data-frame-ready="true"] .canvas { display: block; }
 .story[data-frame-ready="true"] .storyPoster { display: none; }
+.story[data-frame-failed="true"][data-chapter="2"] .revealImage { visibility: visible; }
+.story[data-frame-failed="true"][data-chapter="2"] .storyPoster { display: none; }
 
 .scrollCue {
   position: absolute;
