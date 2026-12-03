@@ -38,7 +38,9 @@ export function DiaNuBento({ content, assets }: Props) {
         <a
           className={`${styles.card} ${styles.location}`}
           href={directionsHref(content.directionsUrl)}
-          aria-label={`${content.address}, ${content.city}. Ver en el mapa`}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${content.address}, ${content.city}. Ver en el mapa en una pestaña nueva`}
         >
           <div className={styles.cardText}>
             <h3 className={styles.cardTitle}>{content.address}</h3>

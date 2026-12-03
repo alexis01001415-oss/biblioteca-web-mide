@@ -87,6 +87,7 @@ export function DiaNuStory({ assets, content, titleId }: Props) {
             </div>
           </div>
         </div>
+        <span className={styles.scrollCue} aria-hidden="true" />
       </div>
     </div>
   )
