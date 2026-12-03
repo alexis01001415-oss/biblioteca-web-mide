@@ -29,9 +29,6 @@ export function DiaNuBento({ content, assets }: Props) {
         </div>
 
         <div className={`${styles.card} ${styles.admission}`}>
-          <div className={styles.brand}>
-            <img src={assets.lockup} width={146} height={36} alt="Nu y MIDE" loading="lazy" />
-          </div>
           <div className={styles.cardText}>
             <h3 className={styles.cardTitle}>{content.admission}</h3>
             <p className={styles.cardBody}>{content.sponsorNote}</p>
@@ -47,13 +44,11 @@ export function DiaNuBento({ content, assets }: Props) {
             <h3 className={styles.cardTitle}>{content.address}</h3>
             <p className={styles.cardBody}>{content.city}</p>
           </div>
-          <span className={styles.direction} aria-hidden="true">↗</span>
           <div className={styles.locationFill} aria-hidden="true">
             <div className={styles.cardText}>
               <span className={styles.cardTitle}>{content.address}</span>
               <span className={styles.cardBody}>{content.city}</span>
             </div>
-            <span className={styles.direction}>↗</span>
           </div>
         </a>
       </div>

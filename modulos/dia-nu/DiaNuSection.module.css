@@ -1,20 +1,26 @@
 @font-face {
   font-family: DiaNuSharpDisplay;
+  src: local('SharpGrotesk-SemiBold15'), local('Sharp Grotesk SemiBold 15');
+  font-weight: 600;
+  font-display: optional;
+}
+@font-face {
+  font-family: DiaNuSharpDisplay;
   src: local('SharpGrotesk-Book15'), local('Sharp Grotesk Book 15');
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: DiaNuSharpBody;
   src: local('SharpGrotesk-Book20'), local('Sharp Grotesk Book 20');
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: DiaNuSharpBody;
   src: local('SharpGrotesk-Medium20'), local('Sharp Grotesk Medium 20');
   font-weight: 500;
-  font-display: swap;
+  font-display: optional;
 }
 
 .module {
@@ -35,10 +41,11 @@
 
 .story {
   --scene-progress: 0;
+  --scene-travel: 155vh;
   --stage-offset: var(--dia-nu-sticky-top, 0px);
   position: relative;
 }
-.story[data-sequence="on"] { min-height: calc(100svh + 155vh); }
+.story[data-sequence="on"] { min-height: calc(100svh + var(--scene-travel)); }
 .stage {
   overflow: hidden;
   isolation: isolate;
@@ -53,22 +60,12 @@
   padding-block: clamp(1.5rem, 5vh, 4rem);
   display: grid;
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  grid-template-areas: 'mast mast' 'copy visual';
+  grid-template-rows: var(--dia-nu-header-space, 3.25rem) minmax(0, 1fr);
+  grid-template-areas: '. .' 'copy visual';
   align-items: center;
   row-gap: 1.2rem;
 }
 .story[data-sequence="on"] .stageInner { min-height: calc(100svh - var(--stage-offset)); }
-.mast {
-  grid-area: mast;
-  justify-self: start;
-  position: relative;
-  z-index: 2;
-  padding: .65rem .85rem;
-  border-radius: .65rem;
-  background: var(--nu);
-}
-.mast img { width: clamp(6.6rem, 9vw, 8.25rem); height: auto; display: block; }
 .chapters { grid-area: copy; position: relative; z-index: 2; display: grid; align-items: center; }
 .chapter {
   grid-area: 1 / 1;
@@ -98,22 +95,7 @@
 }
 .heading { font-size: 5.75rem; line-height: 1.12; }
 .titleLine { display: block; }
-.highlight {
-  display: inline-block;
-  position: relative;
-  isolation: isolate;
-  padding-inline: .055em;
-}
-.highlight::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: auto -.015em .17em;
-  height: .24em;
-  border-radius: .075em;
-  background: var(--nu-lilac);
-  transform: skewX(-12deg);
-}
+.nuWord { font-weight: 600; }
 .sceneTitle { font-size: 4rem; line-height: 1.08; }
 .chapter > p {
   max-width: 42ch;
@@ -170,11 +152,11 @@
   .art { max-width: 72vh; }
 }
 @media (max-width: 47.999rem) {
-  .story[data-sequence="on"] { min-height: calc(100svh + 130vh); }
+  .story { --scene-travel: 130vh; }
   .stageInner {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr);
-    grid-template-areas: 'mast' 'copy' 'visual';
+    grid-template-rows: var(--dia-nu-header-space, 3rem) auto minmax(0, 1fr);
+    grid-template-areas: '.' 'copy' 'visual';
     row-gap: clamp(.65rem, 2.5vh, 1.4rem);
     padding-block: 1.4rem 1rem;
   }
@@ -190,6 +172,15 @@
 @media (max-width: 47.999rem) and (max-height: 680px) {
   .displayDate { font-size: clamp(5rem, 23vw, 8rem); }
   .art { width: min(calc(100% + 1rem), 23rem, 48svh); }
+}
+/* Match the animated layout before the canvas player starts. */
+@media (scripting: enabled) and (min-height: 451px) and (prefers-reduced-motion: no-preference) {
+  .story { min-height: calc(100svh + var(--scene-travel)); }
+  .stage { position: sticky; top: var(--stage-offset); }
+  .stageInner { min-height: calc(100svh - var(--stage-offset)); }
+  .chapter:not([data-scene="intro"]) { display: grid; opacity: 0; }
+  .story:where(:not([data-sequence="static"])) .revealImage { visibility: hidden; }
+  .story:where(:not([data-sequence="static"], [data-frame-ready="true"])) .storyPoster { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   .module *, .module *::before { transition: none !important; }

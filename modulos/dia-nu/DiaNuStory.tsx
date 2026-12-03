@@ -55,13 +55,10 @@ export function DiaNuStory({ assets, content, titleId }: Props) {
     <div className={styles.story} ref={story}>
       <div className={styles.stage}>
         <div className={styles.stageInner}>
-          <div className={styles.mast}>
-            <img src={assets.lockup} width={146} height={36} alt="Nu y MIDE" />
-          </div>
           <div className={styles.chapters}>
             <div className={styles.chapter} data-scene="intro">
               <h2 id={titleId} className={styles.heading}>
-                <span className={styles.titleLine}>Día <span className={styles.highlight}>Nu</span></span>{' '}
+                <span className={styles.titleLine}>Día <span className={styles.nuWord}>Nu</span></span>{' '}
                 <span className={styles.titleLine}>en el MIDE</span>
               </h2>
               <p>

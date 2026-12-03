@@ -23,7 +23,6 @@ export const diaNuDemo: DiaNuContent = {
 }
 
 export type DiaNuAssets = {
-  lockup: string
   poster: string
   reveal: string
   desktop: { directory: string; frames: number; width: number; height: number }
@@ -34,7 +33,6 @@ export function createDiaNuAssets(prefix = ''): DiaNuAssets {
   const media = prefix + '/modulos/dia-nu'
   const sequences = media + '/sequences'
   return {
-    lockup: media + '/mide-nu.svg',
     poster: sequences + '/poster.webp',
     reveal: sequences + '/reveal.webp',
     desktop: { directory: sequences + '/desktop', frames: 72, width: 896, height: 700 },

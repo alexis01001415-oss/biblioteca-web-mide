@@ -12,7 +12,10 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value))
 export function attachSequence({ section, canvas, track }: SequenceOptions) {
   const stage = section.firstElementChild
   const context = canvas.getContext('2d')
-  if (!(stage instanceof HTMLElement) || !context || track.frames < 2 || !('IntersectionObserver' in window)) return
+  if (!(stage instanceof HTMLElement) || !context || track.frames < 2 || !('IntersectionObserver' in window)) {
+    section.dataset.sequence = 'static'
+    return () => { delete section.dataset.sequence }
+  }
 
   const surface = context
   const stickyStage = stage
@@ -85,7 +88,10 @@ export function attachSequence({ section, canvas, track }: SequenceOptions) {
       }
     }
 
-    if (ready.size === 0 && pending.size === 0) detach()
+    if (ready.size === 0 && pending.size === 0) {
+      stopPlayback()
+      section.dataset.sequence = 'static'
+    }
   }
 
   function draw() {
@@ -169,7 +175,7 @@ export function attachSequence({ section, canvas, track }: SequenceOptions) {
   window.addEventListener('scroll', positionChanged, { passive: true })
   window.addEventListener('resize', geometryChanged, { passive: true })
 
-  function detach() {
+  function stopPlayback() {
     if (!enabled) return
     enabled = false
     observer.disconnect()
@@ -182,10 +188,12 @@ export function attachSequence({ section, canvas, track }: SequenceOptions) {
     ready.clear()
     surface.clearRect(0, 0, track.width, track.height)
     section.style.removeProperty('--scene-progress')
-    delete section.dataset.sequence
     delete section.dataset.frameReady
     delete section.dataset.chapter
   }
 
-  return detach
+  return () => {
+    stopPlayback()
+    delete section.dataset.sequence
+  }
 }

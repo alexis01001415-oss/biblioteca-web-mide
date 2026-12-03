@@ -83,44 +83,24 @@
 
 .admission, .location, .locationFill {
   display: grid;
-  align-content: space-between;
-  gap: clamp(1.1rem, 2.6vw, 2.5rem);
+  align-content: center;
 }
 
 .admission {
-  --card-line: #d7c3988c;
-  background: radial-gradient(ellipse at 14% 0, #fffdf7, transparent 84%), var(--nu-cream);
-}
-
-.brand {
-  width: fit-content;
-  padding: .42rem .5rem;
-  border-radius: .45rem;
-  background: var(--nu);
-}
-
-.brand img {
-  width: clamp(5.8rem, 9.5vw, 8.75rem);
-  height: auto;
-  display: block;
+  background: radial-gradient(ellipse at 10% 0, #fff, transparent 86%), #eee5f5;
 }
 
 .location {
-  --card-line: #bba7cfab;
-  color: inherit;
-  background: #f6effa;
+  --card-line: #b69e72;
+  color: var(--nu);
+  background: radial-gradient(ellipse at 14% 0, #fffdf7, transparent 84%), var(--nu-cream);
   text-decoration: none;
 }
 
-.direction {
-  justify-self: end;
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  aspect-ratio: 1;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  font: 1.25rem/1 Arial, sans-serif;
+.location .cardTitle {
+  text-decoration: underline;
+  text-decoration-thickness: .025em;
+  text-underline-offset: .12em;
 }
 
 .locationFill {
