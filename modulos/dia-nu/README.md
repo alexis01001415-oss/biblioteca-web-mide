@@ -11,7 +11,7 @@ import { diaNuAssets, diaNuDemo } from './content'
 <DiaNuSection id="dia-nu" content={diaNuDemo} assets={diaNuAssets} />
 ```
 
-El módulo usa Nu Sans Display en títulos y cuerpo, con Regular 400, Medium 500 y Semibold 600. Para servir las fuentes web autorizadas, registra los tres pesos en el sitio anfitrión y asigna su familia a `--font-nu-sans-display`. La demo busca las variantes instaladas en el equipo y recurre a Arial si no están disponibles.
+El módulo sirve Nu Sans Display desde `assets/fonts/`, con Regular 400, Medium 500 y Semibold 600 en formato WOFF2. El navegador descarga las fuentes que necesita y usa Arial durante la carga. Si el sitio anfitrión ya sirve Nu Sans Display, puede indicar su familia mediante `--font-nu-sans-display`.
 
 La secuencia usa Canvas 2D. [Ubicación del MIDE](https://www.mide.org.mx/ven-al-mide).
 

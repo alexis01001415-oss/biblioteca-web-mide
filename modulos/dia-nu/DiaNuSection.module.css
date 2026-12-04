@@ -1,20 +1,20 @@
 @font-face {
   font-family: DiaNuSansDisplay;
-  src: local('NuSansDisplay-Regular'), local('Nu Sans Display Regular');
+  src: url('./assets/fonts/NuSansDisplay-Regular.woff2') format('woff2');
   font-weight: 400;
-  font-display: optional;
+  font-display: swap;
 }
 @font-face {
   font-family: DiaNuSansDisplay;
-  src: local('NuSansDisplay-Medium'), local('Nu Sans Display Medium');
+  src: url('./assets/fonts/NuSansDisplay-Medium.woff2') format('woff2');
   font-weight: 500;
-  font-display: optional;
+  font-display: swap;
 }
 @font-face {
   font-family: DiaNuSansDisplay;
-  src: local('NuSansDisplay-Semibold'), local('Nu Sans Display Semibold');
+  src: url('./assets/fonts/NuSansDisplay-Semibold.woff2') format('woff2');
   font-weight: 600;
-  font-display: optional;
+  font-display: swap;
 }
 
 .module {
