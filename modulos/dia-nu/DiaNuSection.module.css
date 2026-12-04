@@ -1,25 +1,19 @@
 @font-face {
-  font-family: DiaNuSharpDisplay;
-  src: local('SharpGrotesk-SemiBold15'), local('Sharp Grotesk SemiBold 15');
-  font-weight: 600;
-  font-display: optional;
-}
-@font-face {
-  font-family: DiaNuSharpDisplay;
-  src: local('SharpGrotesk-Book15'), local('Sharp Grotesk Book 15');
+  font-family: DiaNuSansDisplay;
+  src: local('NuSansDisplay-Regular'), local('Nu Sans Display Regular');
   font-weight: 400;
   font-display: optional;
 }
 @font-face {
-  font-family: DiaNuSharpBody;
-  src: local('SharpGrotesk-Book20'), local('Sharp Grotesk Book 20');
-  font-weight: 400;
-  font-display: optional;
-}
-@font-face {
-  font-family: DiaNuSharpBody;
-  src: local('SharpGrotesk-Medium20'), local('Sharp Grotesk Medium 20');
+  font-family: DiaNuSansDisplay;
+  src: local('NuSansDisplay-Medium'), local('Nu Sans Display Medium');
   font-weight: 500;
+  font-display: optional;
+}
+@font-face {
+  font-family: DiaNuSansDisplay;
+  src: local('NuSansDisplay-Semibold'), local('Nu Sans Display Semibold');
+  font-weight: 600;
   font-display: optional;
 }
 
@@ -29,11 +23,10 @@
   --nu-cream: #f3e3c0;
   --nu-lilac: #ccb8da;
   --scene-ink: #241735;
-  --display: var(--font-sharp-grotesk-15, DiaNuSharpDisplay), 'Arial Narrow', Arial, sans-serif;
-  --body: var(--font-sharp-grotesk-20, DiaNuSharpBody), Arial, sans-serif;
+  --typeface: var(--font-nu-sans-display, DiaNuSansDisplay), Arial, sans-serif;
   background: var(--surface);
   color: var(--scene-ink);
-  font: 400 1rem/1.58 var(--body);
+  font: 400 1rem/1.58 var(--typeface);
   isolation: isolate;
 }
 .module *, .module *::before, .module *::after { box-sizing: border-box; }
@@ -91,7 +84,7 @@
 }
 .heading, .sceneTitle, .displayDate {
   color: var(--nu);
-  font-family: var(--display);
+  font-family: var(--typeface);
   font-weight: 400;
   letter-spacing: -.012em;
 }

@@ -35,7 +35,7 @@
 .cardTitle {
   display: block;
   margin: 0;
-  font: 400 var(--bento-title)/1.04 var(--display);
+  font: 400 var(--bento-title)/1.04 var(--typeface);
   letter-spacing: -.018em;
   text-wrap: balance;
 }
@@ -43,7 +43,7 @@
 .cardBody {
   display: block;
   margin: 0;
-  font: 400 16px/1.55 var(--body);
+  font: 400 16px/1.55 var(--typeface);
 }
 
 .date {

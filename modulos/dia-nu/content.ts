@@ -48,8 +48,8 @@ export function createDiaNuAssets(prefix = ''): DiaNuAssets {
       ticket: media + '/boleto.webp',
     },
     location: {
-      animation: media + '/tacuba-allende-lottie.json',
-      poster: media + '/tacuba-allende-poster.webp',
+      animation: media + '/tacuba-allende-nu-lottie.json',
+      poster: media + '/tacuba-allende-nu-poster.webp',
     },
     desktop: { directory: sequences + '/desktop', frames: 72, width: 896, height: 700 },
     mobile: { directory: sequences + '/mobile', frames: 36, width: 640, height: 500 },

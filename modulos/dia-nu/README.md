@@ -11,11 +11,13 @@ import { diaNuAssets, diaNuDemo } from './content'
 <DiaNuSection id="dia-nu" content={diaNuDemo} assets={diaNuAssets} />
 ```
 
-El módulo usa Sharp Grotesk Book 15 instalada o configurada por el sitio, con respaldo de sistema. La secuencia usa Canvas 2D. [Ubicación del MIDE](https://www.mide.org.mx/ven-al-mide).
+El módulo usa Nu Sans Display en títulos y cuerpo, con Regular 400, Medium 500 y Semibold 600. Para servir las fuentes web autorizadas, registra los tres pesos en el sitio anfitrión y asigna su familia a `--font-nu-sans-display`. La demo busca las variantes instaladas en el equipo y recurre a Arial si no están disponibles.
+
+La secuencia usa Canvas 2D. [Ubicación del MIDE](https://www.mide.org.mx/ven-al-mide).
 
 ## Animación del croquis
 
-La composición vectorial de seis segundos, creada en After Effects y exportada con Bodymovin 5.12.2, transforma el logotipo de la colaboración Nu–MIDE en el pin del Museo Interactivo de Economía. El archivo [Lottie](assets/tacuba-allende-lottie.json) y el [fotograma estático](assets/tacuba-allende-poster.webp) se incluyen en el ZIP.
+La composición vectorial de seis segundos, creada en After Effects y exportada con Bodymovin 5.12.2, transforma el logotipo de la colaboración Nu–MIDE en el pin del Museo Interactivo de Economía. Los rótulos se trazaron con Nu Sans Display. El archivo [Lottie](assets/tacuba-allende-nu-lottie.json) y el [fotograma estático](assets/tacuba-allende-nu-poster.webp) se incluyen en el ZIP.
 
 El croquis sitúa el museo al poniente de Metro Allende y muestra el tramo por la calle de Tacuba. [Ubicación de Metro Allende](https://www.mexicocity.cdmx.gob.mx/venues/metro-allende/).
 
