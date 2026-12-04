@@ -27,32 +27,41 @@ export type DiaNuLocationArtwork = {
   poster: string
 }
 
+type DiaNuSequence = {
+  directory: string
+  frames: number
+  width: number
+  height: number
+  revision?: string
+}
+
 export type DiaNuAssets = {
   poster: string
   reveal: string
   bento?: { dateISO: string; calendar: string; ticket: string }
   location?: DiaNuLocationArtwork
-  desktop: { directory: string; frames: number; width: number; height: number }
-  mobile: { directory: string; frames: number; width: number; height: number }
+  desktop: DiaNuSequence
+  mobile: DiaNuSequence
 }
 
 export function createDiaNuAssets(prefix = ''): DiaNuAssets {
   const media = prefix + '/modulos/dia-nu'
   const sequences = media + '/sequences'
+  const revision = 'boleto-v7'
   return {
     poster: sequences + '/poster.webp',
-    reveal: sequences + '/reveal.webp',
+    reveal: sequences + '/reveal.webp?v=' + revision,
     bento: {
       dateISO: diaNuDemo.dateISO,
       calendar: media + '/calendario-hoja-blanca.webp',
-      ticket: media + '/boleto.webp',
+      ticket: media + '/boleto.webp?v=' + revision,
     },
     location: {
       animation: media + '/tacuba-allende-nu-lottie.json',
       poster: media + '/tacuba-allende-nu-poster.webp',
     },
-    desktop: { directory: sequences + '/desktop', frames: 72, width: 896, height: 700 },
-    mobile: { directory: sequences + '/mobile', frames: 36, width: 640, height: 500 },
+    desktop: { directory: sequences + '/desktop', frames: 72, width: 896, height: 700, revision },
+    mobile: { directory: sequences + '/mobile', frames: 36, width: 640, height: 500, revision },
   }
 }
 

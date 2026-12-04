@@ -21,6 +21,7 @@ export function attachSequence({ section, canvas, track }: SequenceOptions) {
   const stickyStage = stage
   const last = track.frames - 1
   const mobileTrack = track.width <= 640
+  const revisionQuery = track.revision ? '?v=' + encodeURIComponent(track.revision) : ''
   const maxInFlight = mobileTrack ? 3 : 4
   const maxDecoded = mobileTrack ? 16 : 24
   const forwardWindow = mobileTrack ? 6 : 9
@@ -50,7 +51,7 @@ export function attachSequence({ section, canvas, track }: SequenceOptions) {
     pending.set(index, photo)
     photo.decoding = 'async'
     if (index === target) photo.fetchPriority = 'high'
-    photo.src = track.directory + '/frame-' + String(index).padStart(3, '0') + '.webp'
+    photo.src = track.directory + '/frame-' + String(index).padStart(3, '0') + '.webp' + revisionQuery
 
     // Publish decoded frames to the next animation tick instead of drawing per request.
     void photo.decode().then(() => {
