@@ -18,6 +18,19 @@ const repository = 'https://github.com/alexis01001415-oss/biblioteca-web-mide'
 
 export const libraryPages: readonly LibraryPage[] = [
   {
+    slug: '2x1',
+    title: '2x1 en el MIDE',
+    href: '/secciones/2x1/',
+    modules: [
+      {
+        slug: '2x1',
+        title: 'Home · Promoción de fin de año',
+        folderUrl: repository + '/tree/main/modulos/2x1',
+        downloadUrl: publicAssetPath('/descargas/2x1.zip'),
+      },
+    ],
+  },
+  {
     slug: 'dia-nu',
     title: 'Día Nu en el MIDE',
     href: '/secciones/dia-nu/',
