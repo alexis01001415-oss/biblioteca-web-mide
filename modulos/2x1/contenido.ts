@@ -22,6 +22,6 @@ export const promocion: Promocion = {
   fin: '2027-01-03',
   desde: '19 de diciembre',
   hasta: '3 de enero de 2027',
-  url: '',
-  boton: 'Ir a la taquilla digital',
+  url: 'https://boletos.mide.org.mx/',
+  boton: 'Comprar boletos en línea',
 }

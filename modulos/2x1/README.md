@@ -17,6 +17,6 @@ import { promocion } from './contenido'
 
 Colócalo después del hero, a todo el ancho disponible y fuera de contenedores con scroll propio. Contiene un H2, las instrucciones y la vigencia del 19 de diciembre de 2026 al 3 de enero de 2027. Los microdatos de la oferta se obtienen del HTML. La programación del bloque en producción corresponde al CMS.
 
-Para modificar la campaña consulta `contenido.ts`. Si `url` está vacía, se omite el botón de compra. Los controles permiten avanzar y volver con clic, toque o teclado. Con movimiento reducido, sin JavaScript o con muy poca altura disponible, se muestran todas las instrucciones en lectura continua.
+El botón [Comprar boletos en línea](https://boletos.mide.org.mx/) aparece al cierre. Para cambiar el texto o destino, edita `boton` y `url` en `contenido.ts`. Si `url` está vacía, se omite el botón de compra. Los controles permiten avanzar y volver con clic, toque o teclado. Con movimiento reducido, sin JavaScript o con muy poca altura disponible, se muestran todas las instrucciones en lectura continua.
 
 El arte adapta la mano de la plantilla vertical del MIDE «Versión 02 _ Instagram post». La sección sirve Sharp Grotesk 20 en WOFF2 en los pesos Medium, SemiBold y Bold. Marca, gráficos y tipografía pertenecen a sus respectivos titulares.

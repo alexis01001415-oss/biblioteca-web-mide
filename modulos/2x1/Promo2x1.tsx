@@ -217,6 +217,16 @@ export function Promo2x1({
             Disfruta y <Acento>Decide.</Acento>
           </p>
           <p className="m2-two">Dos entradas por el precio de una.</p>
+          <button type="button" className="m2-next">
+            <span className="m2-down">
+              <Flecha />
+            </span>
+            <span className="m2-again">
+              <Flecha tipo="repetir" />
+            </span>
+            <span className="m2-label">Dezliza para descubrir</span>
+            <span className="m2-return-label">Volver al inicio</span>
+          </button>
           <div className="m2-details">
             <p className="m2-how" itemProp="description">
               <strong>
@@ -256,27 +266,11 @@ export function Promo2x1({
               </span>
             </p>
             {contenido.url && (
-              <a className="m2-link" href={contenido.url}>
+              <a className="m2-link" itemProp="url" href={contenido.url}>
                 {contenido.boton}
                 <Flecha tipo="fuera" />
               </a>
             )}
-          </div>
-          <button type="button" className="m2-next">
-            <span className="m2-down">
-              <Flecha />
-            </span>
-            <span className="m2-again">
-              <Flecha tipo="repetir" />
-            </span>
-            <span className="m2-label">Desliza para descubrir</span>
-          </button>
-          <div role="group" aria-label="Escenas de la promoción" className="m2-steps">
-            {['Regalo de fin de año', 'Dos entradas por una', 'Cómo aplicar el 2x1'].map((title, i) => (
-              <button type="button" key={i} aria-label={title}>
-                <span />
-              </button>
-            ))}
           </div>
         </div>
       </div>

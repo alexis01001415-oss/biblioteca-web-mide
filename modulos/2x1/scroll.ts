@@ -11,8 +11,6 @@ export function iniciar(root: HTMLElement) {
   const header = document.querySelector<HTMLElement>('[data-header-root]')
   const menu = document.querySelector<HTMLElement>('button[aria-label="Abrir menú"]')
   const next = root.querySelector<HTMLButtonElement>('.m2-next')!
-  const label = next.querySelector<HTMLElement>('.m2-label')!
-  const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('.m2-steps button'))
   const link = root.querySelector<HTMLAnchorElement>('.m2-link')
   const media = matchMedia(
     '(prefers-reduced-motion: no-preference) and (min-height: 480px) and (min-width: 310px)',
@@ -49,14 +47,6 @@ export function iniciar(root: HTMLElement) {
     if (current !== step) {
       step = current
       frame.dataset.step = String(step)
-      buttons.forEach((button, index) => button.setAttribute('aria-current', String(step === index)))
-      label.textContent = ['Desliza para descubrir', 'Cómo aplicar el 2x1', 'Volver al inicio'][step]
-      next.setAttribute(
-        'aria-label',
-        ['Desliza para descubrir el regalo', 'Cómo aplicar el 2x1', 'Volver al inicio de la promoción'][
-          step
-        ],
-      )
     }
   }
   const schedule = () => {
@@ -70,7 +60,6 @@ export function iniciar(root: HTMLElement) {
     })
   }
   const advance = () => move((step + 1) % 3)
-  const jump = (event: Event) => move(buttons.indexOf(event.currentTarget as HTMLButtonElement))
   const showLast = () => {
     if (active && step !== 2) move(2, true)
   }
@@ -121,7 +110,6 @@ export function iniciar(root: HTMLElement) {
   window.addEventListener('resize', update)
   media.addEventListener('change', update)
   next.addEventListener('click', advance)
-  buttons.forEach((button) => button.addEventListener('click', jump))
   link?.addEventListener('focus', showLast)
   update()
   return () => {
@@ -135,7 +123,6 @@ export function iniciar(root: HTMLElement) {
     window.removeEventListener('resize', update)
     media.removeEventListener('change', update)
     next.removeEventListener('click', advance)
-    buttons.forEach((button) => button.removeEventListener('click', jump))
     link?.removeEventListener('focus', showLast)
     cancelAnimationFrame(raf)
     root.classList.remove('m2-animated')
