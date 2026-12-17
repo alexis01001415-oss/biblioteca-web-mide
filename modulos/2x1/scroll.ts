@@ -46,22 +46,20 @@ export function iniciar(root: HTMLElement) {
     const current = p < 0.255 ? 0 : p < 0.821 ? 1 : 2
     if (current !== step) {
       step = current
+      if (step === 2 && document.activeElement === next) link?.focus({ preventScroll: true })
       frame.dataset.step = String(step)
     }
   }
   const schedule = () => {
     if (!raf && active) raf = requestAnimationFrame(render)
   }
-  const move = (index: number, instant = false) => {
+  const advance = () => {
+    if (!active || step === 2) return
     const { top, distance } = calculate()
     window.scrollTo({
-      top: window.scrollY + top + distance * [0, 0.48, 1][index],
-      behavior: instant ? 'instant' : 'smooth',
+      top: window.scrollY + top + distance * (step === 0 ? 0.48 : 1),
+      behavior: 'smooth',
     })
-  }
-  const advance = () => move((step + 1) % 3)
-  const showLast = () => {
-    if (active && step !== 2) move(2, true)
   }
   const update = () => {
     const top =
@@ -77,6 +75,7 @@ export function iniciar(root: HTMLElement) {
       root.clientWidth >= 310 &&
       CSS.supports('width', '1cqw') &&
       CSS.supports('height', '1svh')
+    sticky.style.setProperty('--menu-space', bottom + 'px')
     sticky.style.paddingBlock = active ? top + 'px ' + bottom + 'px' : ''
     root.classList.toggle('m2-animated', active)
     lastProgress = -1
@@ -110,12 +109,12 @@ export function iniciar(root: HTMLElement) {
   window.addEventListener('resize', update)
   media.addEventListener('change', update)
   next.addEventListener('click', advance)
-  link?.addEventListener('focus', showLast)
   update()
   return () => {
     observer.disconnect()
     entrance?.disconnect()
     frame.classList.remove('m2-enter')
+    sticky.style.removeProperty('--menu-space')
     sticky.style.paddingBlock = ''
     frame.removeAttribute('style')
     frame.removeAttribute('data-step')
@@ -123,7 +122,6 @@ export function iniciar(root: HTMLElement) {
     window.removeEventListener('resize', update)
     media.removeEventListener('change', update)
     next.removeEventListener('click', advance)
-    link?.removeEventListener('focus', showLast)
     cancelAnimationFrame(raf)
     root.classList.remove('m2-animated')
   }

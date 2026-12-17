@@ -10,9 +10,9 @@ function Estrella() {
 }
 
 // Todas las piezas del talón son ilustrativas. El código de barras no codifica un acceso.
-function Boleto({ rosa = false, id }: { rosa?: boolean; id?: string }) {
+function Boleto({ extra = false, id }: { extra?: boolean; id?: string }) {
   return (
-    <div className={rosa ? 'm2-ticket m2-pink' : 'm2-ticket m2-gold'} aria-hidden={rosa || undefined}>
+    <div className={extra ? 'm2-ticket m2-extra' : 'm2-ticket m2-main'} aria-hidden={extra || undefined}>
       <svg className="m2-paper" viewBox="0 0 650 312" fill="none" aria-hidden="true">
         <path
           fill="var(--paper)"
@@ -34,7 +34,7 @@ function Boleto({ rosa = false, id }: { rosa?: boolean; id?: string }) {
           </g>
         </g>
       </svg>
-      {!rosa && (
+      {!extra && (
         <h2 className="m2-offer" id={id} itemProp="name">
           <span>
             2<span className="m2-x">x</span>1
@@ -93,23 +93,23 @@ function Manita({ side }: { side: string }) {
 const piezas = [
   // posición horizontal, altura, tamaño, rotación, forma, color
   [8, 12, 21, -23, 'dash', 'rose'],
-  [18, 21, 69, -12, 'star', 'sun'],
-  [13, 24, 20, 10, 'star', 'white'],
-  [6, 34, 12, 34, 'dash', 'white'],
-  [5, 70, 18, -23, 'dash', 'sun'],
+  [18, 21, 69, -12, 'star', 'cream'],
+  [13, 24, 20, 10, 'star', 'cream'],
+  [6, 34, 12, 34, 'dash', 'cream'],
+  [4, 65, 18, -23, 'dash', 'cream'],
   [10, 79, 105, -14, 'curl', 'rose'],
   [17, 69, 14, 0, 'dot', 'rose'],
-  [25, 83, 50, 11, 'star', 'white'],
-  [19, 91, 20, 23, 'dash', 'sun'],
-  [32, 94, 12, 0, 'dot', 'sun'],
-  [89, 7, 16, 0, 'dot', 'sun'],
-  [89, 21, 99, 165, 'curl', 'rose'],
-  [78, 26, 44, 9, 'star', 'white'],
-  [81, 15, 16, 28, 'dash', 'rose'],
-  [96, 32, 14, 35, 'dash', 'sun'],
-  [76, 72, 18, -35, 'dash', 'white'],
-  [83, 81, 75, 14, 'star', 'sun'],
-  [86, 86, 29, 9, 'star', 'white'],
+  [25, 83, 50, 11, 'star', 'cream'],
+  [19, 91, 20, 23, 'dash', 'cream'],
+  [32, 94, 12, 0, 'dot', 'cream'],
+  [89, 7, 16, 0, 'dot', 'cream'],
+  [89, 15, 94, 165, 'curl', 'rose'],
+  [78, 20, 40, 9, 'star', 'cream'],
+  [81, 10, 16, 28, 'dash', 'rose'],
+  [96, 32, 14, 35, 'dash', 'cream'],
+  [76, 72, 18, -35, 'dash', 'cream'],
+  [83, 81, 75, 14, 'star', 'cream'],
+  [86, 86, 29, 9, 'star', 'cream'],
   [69, 89, 16, 0, 'dot', 'rose'],
 ] as const
 
@@ -147,7 +147,7 @@ function Fiesta() {
   )
 }
 
-function Flecha({ tipo = 'abajo' }: { tipo?: 'abajo' | 'fuera' | 'repetir' }) {
+function Flecha({ tipo = 'abajo' }: { tipo?: 'abajo' | 'fuera' }) {
   return (
     <svg
       aria-hidden="true"
@@ -162,10 +162,8 @@ function Flecha({ tipo = 'abajo' }: { tipo?: 'abajo' | 'fuera' | 'repetir' }) {
     >
       {tipo === 'abajo' ? (
         <path d="M12 3V21 M4 13L12 21L20 13" />
-      ) : tipo === 'fuera' ? (
-        <path d="M5 19L19 5M6 5H19V18" />
       ) : (
-        <path d="M3 3V9H9M3 9A9 9 0 1 1 3 15" />
+        <path d="M5 19L19 5M6 5H19V18" />
       )}
     </svg>
   )
@@ -196,81 +194,81 @@ export function Promo2x1({
       <div className="m2-sticky">
         <div className="m2-frame">
           <Fiesta />
-          <p className="m2-greeting">
-            {contenido.saludo}
-            <br />
-            {contenido.invitacion} <Acento>{contenido.anio}</Acento>
-          </p>
-          <div className="m2-pair">
-            <Boleto rosa />
-            <Boleto id={titulo} />
-            <span className="m2-plus" aria-hidden="true">
-              +
-            </span>
-          </div>
-          <Manita side="left" />
-          <Manita side="right" />
-          <p className="m2-gift">{contenido.regalo}</p>
-          <p className="m2-motto">
-            Descubre,
-            <br />
-            Disfruta y <Acento>Decide.</Acento>
-          </p>
-          <p className="m2-two">Dos entradas por el precio de una.</p>
-          <button type="button" className="m2-next">
-            <span className="m2-down">
-              <Flecha />
-            </span>
-            <span className="m2-again">
-              <Flecha tipo="repetir" />
-            </span>
-            <span className="m2-label">Dezliza para descubrir</span>
-            <span className="m2-return-label">Volver al inicio</span>
-          </button>
-          <div className="m2-details">
-            <p className="m2-how" itemProp="description">
-              <strong>
-                {contenido.instruccion.endsWith('2x1') ? (
-                  <>
-                    {contenido.instruccion.slice(0, -3)}
-                    <em>2x1</em>
-                  </>
-                ) : (
-                  contenido.instruccion
-                )}
-              </strong>
+          <div className="m2-scene">
+            <p className="m2-greeting">
+              {contenido.saludo}
+              <br />
+              {contenido.invitacion} <Acento>{contenido.anio}</Acento>
             </p>
-            <p className="m2-when">
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                width="22"
-                height="22"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                fill="none"
-                strokeLinecap="round"
-              >
-                <rect x="3" y="5" width="18" height="16" rx="3" />
-                <path d="M3 10H21M8 3V7M16 3V7M8 15H10M14 15H16" />
-              </svg>
-              <span>
-                Vigencia del{' '}
-                <time itemProp="validFrom" dateTime={contenido.inicio}>
-                  {contenido.desde}
-                </time>{' '}
-                al{' '}
-                <time itemProp="validThrough" dateTime={contenido.fin}>
-                  {contenido.hasta}
-                </time>
+            <div className="m2-pair">
+              <Boleto extra />
+              <Boleto id={titulo} />
+              <span className="m2-plus" aria-hidden="true">
+                +
               </span>
+            </div>
+            <Manita side="left" />
+            <Manita side="right" />
+            <p className="m2-gift">{contenido.regalo}</p>
+            <p className="m2-motto">
+              Descubre,
+              <br />
+              Disfruta y <Acento>Decide.</Acento>
             </p>
+            <p className="m2-two">Dos entradas por el precio de una.</p>
+            <div className="m2-details">
+              <p className="m2-how" itemProp="description">
+                <strong>
+                  {contenido.instruccion.endsWith('2x1') ? (
+                    <>
+                      {contenido.instruccion.slice(0, -3)}
+                      <em>2x1</em>
+                    </>
+                  ) : (
+                    contenido.instruccion
+                  )}
+                </strong>
+              </p>
+              <p className="m2-when">
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  width="22"
+                  height="22"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  fill="none"
+                  strokeLinecap="round"
+                >
+                  <rect x="3" y="5" width="18" height="16" rx="3" />
+                  <path d="M3 10H21M8 3V7M16 3V7M8 15H10M14 15H16" />
+                </svg>
+                <span>
+                  Vigencia del{' '}
+                  <time itemProp="validFrom" dateTime={contenido.inicio}>
+                    {contenido.desde}
+                  </time>{' '}
+                  al{' '}
+                  <time itemProp="validThrough" dateTime={contenido.fin}>
+                    {contenido.hasta}
+                  </time>
+                </span>
+              </p>
+            </div>
+          </div>
+          <div className="m2-actions">
             {contenido.url && (
               <a className="m2-link" itemProp="url" href={contenido.url}>
                 {contenido.boton}
                 <Flecha tipo="fuera" />
               </a>
             )}
+            <button type="button" className="m2-next">
+              <span className="m2-down">
+                <Flecha />
+              </span>
+              <span>Dezliza para descubrir</span>
+            </button>
           </div>
         </div>
       </div>
